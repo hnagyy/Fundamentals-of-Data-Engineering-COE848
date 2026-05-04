@@ -1,0 +1,19 @@
+How to run the program:
+
+1. Open the project in NetBeans.
+2. Ensure Maven dependencies are installed (sqlite-jdbc).
+3. Run Main.java.
+
+Program Features:
+- View all reading resources
+- Add a new resource
+- View reading sessions
+- Add a new reading session
+- View users
+- Add a new user
+
+Input Notes:
+- The program expects correct input types from the user.
+- IDs (UserID, ResourceID) must correspond to existing records.
+- Numeric fields (year, duration, pages) must be valid integers.
+- Invalid or mismatched input types may cause runtime errors.

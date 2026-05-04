@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ReadingData>
+
+<!-- USERS -->
+<User><UserID>1</UserID><Name>Alex Chen</Name><Email>alex@email.com</Email></User>
+<User><UserID>2</UserID><Name>Maria Lopez</Name><Email>maria@email.com</Email></User>
+<User><UserID>3</UserID><Name>David Park</Name><Email>david@email.com</Email></User>
+<User><UserID>4</UserID><Name>Sara Kim</Name><Email>sara@email.com</Email></User>
+<User><UserID>5</UserID><Name>James Patel</Name><Email>james@email.com</Email></User>
+
+<!-- GENRES -->
+<Genre><GenreID>1</GenreID><Name>Productivity</Name></Genre>
+<Genre><GenreID>2</GenreID><Name>Psychology</Name></Genre>
+<Genre><GenreID>3</GenreID><Name>Fantasy</Name></Genre>
+<Genre><GenreID>4</GenreID><Name>Sustainability</Name></Genre>
+<Genre><GenreID>5</GenreID><Name>Mystery</Name></Genre>
+
+<!-- RESOURCES -->
+<ReadingResource>
+<ResourceID>1</ResourceID>
+<UserID>1</UserID>
+<Title>Atomic Habits</Title>
+<Author>James Clear</Author>
+<PublicationYear>2018</PublicationYear>
+<ResourceType>Book</ResourceType>
+<PageCount>320</PageCount>
+</ReadingResource>
+
+<ReadingResource>
+<ResourceID>2</ResourceID>
+<UserID>1</UserID>
+<Title>Deep Work</Title>
+<Author>Cal Newport</Author>
+<PublicationYear>2016</PublicationYear>
+<ResourceType>Book</ResourceType>
+<PageCount>296</PageCount>
+</ReadingResource>
+
+<ReadingResource>
+<ResourceID>3</ResourceID>
+<UserID>1</UserID>
+<Title>The Hobbit</Title>
+<Author>J.R.R. Tolkien</Author>
+<PublicationYear>1937</PublicationYear>
+<ResourceType>Book</ResourceType>
+<PageCount>310</PageCount>
+</ReadingResource>
+
+<ReadingResource>
+<ResourceID>4</ResourceID>
+<UserID>1</UserID>
+<Title>Silent Spring</Title>
+<Author>Rachel Carson</Author>
+<PublicationYear>1962</PublicationYear>
+<ResourceType>Book</ResourceType>
+<PageCount>368</PageCount>
+</ReadingResource>
+
+<ReadingResource>
+<ResourceID>5</ResourceID>
+<UserID>1</UserID>
+<Title>Sherlock Holmes</Title>
+<Author>Arthur Conan Doyle</Author>
+<PublicationYear>1892</PublicationYear>
+<ResourceType>Book</ResourceType>
+<PageCount>350</PageCount>
+</ReadingResource>
+
+<!-- RESOURCE-GENRE -->
+<ResourceGenre><ResourceID>1</ResourceID><GenreID>1</GenreID></ResourceGenre>
+<ResourceGenre><ResourceID>2</ResourceID><GenreID>2</GenreID></ResourceGenre>
+<ResourceGenre><ResourceID>3</ResourceID><GenreID>3</GenreID></ResourceGenre>
+<ResourceGenre><ResourceID>4</ResourceID><GenreID>4</GenreID></ResourceGenre>
+<ResourceGenre><ResourceID>5</ResourceID><GenreID>5</GenreID></ResourceGenre>
+
+<!-- SESSIONS -->
+<ReadingSession>
+<SessionID>1</SessionID>
+<UserID>1</UserID>
+<ResourceID>1</ResourceID>
+<Date>2025-01-01</Date>
+<DurationMinutes>60</DurationMinutes>
+<PagesRead>30</PagesRead>
+</ReadingSession>
+
+<ReadingSession>
+<SessionID>2</SessionID>
+<UserID>1</UserID>
+<ResourceID>2</ResourceID>
+<Date>2025-01-02</Date>
+<DurationMinutes>45</DurationMinutes>
+<PagesRead>25</PagesRead>
+</ReadingSession>
+
+<ReadingSession>
+<SessionID>3</SessionID>
+<UserID>1</UserID>
+<ResourceID>3</ResourceID>
+<Date>2025-01-05</Date>
+<DurationMinutes>50</DurationMinutes>
+<PagesRead>20</PagesRead>
+</ReadingSession>
+
+<!-- PROGRESS -->
+<Progress>
+<ProgressID>1</ProgressID>
+<ResourceID>1</ResourceID>
+<Status>Completed</Status>
+<CompletionDate>2025-01-10</CompletionDate>
+</Progress>
+
+<Progress>
+<ProgressID>2</ProgressID>
+<ResourceID>2</ResourceID>
+<Status>Completed</Status>
+<CompletionDate>2025-02-12</CompletionDate>
+</Progress>
+
+<Progress>
+<ProgressID>3</ProgressID>
+<ResourceID>3</ResourceID>
+<Status>In Progress</Status>
+<CompletionDate></CompletionDate>
+</Progress>
+
+<!-- REFLECTION -->
+<Reflection>
+<ReflectionID>1</ReflectionID>
+<ResourceID>1</ResourceID>
+<Summary>Great habits book</Summary>
+<EnjoymentRating>5</EnjoymentRating>
+<UsefulnessRating>5</UsefulnessRating>
+<DifficultyRating>2</DifficultyRating>
+<Highlights>Small changes lead to big results</Highlights>
+</Reflection>
+
+</ReadingData>

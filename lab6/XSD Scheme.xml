@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ROOT -->
+  <xs:element name="ReadingData">
+    <xs:complexType>
+      <xs:sequence>
+
+        <!-- USER -->
+        <xs:element name="User" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="UserID" type="xs:int"/>
+              <xs:element name="Name" type="xs:string"/>
+              <xs:element name="Email" type="xs:string"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- READING RESOURCE -->
+        <xs:element name="ReadingResource" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ResourceID" type="xs:int"/>
+              <xs:element name="UserID" type="xs:int"/>
+              <xs:element name="Title" type="xs:string"/>
+              <xs:element name="Author" type="xs:string"/>
+              <xs:element name="PublicationYear" type="xs:int"/>
+              <xs:element name="ResourceType" type="xs:string"/>
+              <xs:element name="PageCount" type="xs:int"/>
+              <xs:element name="AverageRating" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- READING SESSION -->
+        <xs:element name="ReadingSession" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SessionID" type="xs:int"/>
+              <xs:element name="UserID" type="xs:int"/>
+              <xs:element name="ResourceID" type="xs:int"/>
+              <xs:element name="Date" type="xs:string"/>
+              <xs:element name="DurationMinutes" type="xs:int"/>
+              <xs:element name="PagesRead" type="xs:int"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- PROGRESS -->
+        <xs:element name="Progress" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ProgressID" type="xs:int"/>
+              <xs:element name="ResourceID" type="xs:int"/>
+              <xs:element name="Status" type="xs:string"/>
+              <xs:element name="CompletionDate" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <!-- REFLECTION -->
+        <xs:element name="Reflection" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ReflectionID" type="xs:int"/>
+              <xs:element name="ResourceID" type="xs:int"/>
+              <xs:element name="Summary" type="xs:string"/>
+              <xs:element name="EnjoymentRating" type="xs:int"/>
+              <xs:element name="UsefulnessRating" type="xs:int"/>
+              <xs:element name="DifficultyRating" type="xs:int"/>
+              <xs:element name="Highlights" type="xs:string"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+
+    <!-- PRIMARY KEYS -->
+    <xs:key name="resourceKey">
+      <xs:selector xpath="ReadingResource"/>
+      <xs:field xpath="ResourceID"/>
+    </xs:key>
+
+    <xs:key name="userKey">
+      <xs:selector xpath="User"/>
+      <xs:field xpath="UserID"/>
+    </xs:key>
+
+    <!-- FOREIGN KEYS -->
+    <xs:keyref name="resourceUserRef" refer="userKey">
+      <xs:selector xpath="ReadingResource"/>
+      <xs:field xpath="UserID"/>
+    </xs:keyref>
+
+    <xs:keyref name="sessionResourceRef" refer="resourceKey">
+      <xs:selector xpath="ReadingSession"/>
+      <xs:field xpath="ResourceID"/>
+    </xs:keyref>
+
+    <xs:keyref name="progressResourceRef" refer="resourceKey">
+      <xs:selector xpath="Progress"/>
+      <xs:field xpath="ResourceID"/>
+    </xs:keyref>
+
+    <xs:keyref name="reflectionResourceRef" refer="resourceKey">
+      <xs:selector xpath="Reflection"/>
+      <xs:field xpath="ResourceID"/>
+    </xs:keyref>
+
+  </xs:element>
+
+</xs:schema>
